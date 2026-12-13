@@ -1,0 +1,23 @@
+SEQUENTIAL
+Form/event: frmAttendance / btnSaveAttendance_Click
+Action: Record student attendance for a training session
+Steps: read selected student and session -> validate attendance status and date -> check duplicate/session rules -> save attendance record -> display confirmation and refresh summary
+
+SELECTION
+Form/event: frmCohortAssignment / btnAssignCohort_Click
+Condition: current cohort student count < maxCohortCapacity
+If true: assign student to cohort, update count, and show confirmation message
+Otherwise: display "Cohort is at full capacity" and do not save assignment
+
+ITERATION
+Form/event: frmAttendance / btnLoadRoster_Click
+Repeated task: loop through student records in the selected cohort and add each student to lstRoster
+Loop: For Each
+Stop condition: when all students in the selected cohort have been processed
+
+INPUT AND CONVERSION
+Control and input: txtMaxCapacity.Text, whole number
+Conversion: Integer.TryParse
+Valid range: greater than 0
+If invalid: show "Enter a valid positive whole number for capacity" and stop/return
+Display: lblStatus.Text and lstCohorts

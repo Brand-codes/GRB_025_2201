@@ -1,0 +1,25 @@
+﻿VARIABLES AND DATA TYPES - COHORT MANAGEMENT SYSTEM
+
+1. Authentication & Session (frmLogin / frmMain)
+- usernameInput As String (local to btnLogin_Click): stores username entered by user
+- passwordInput As String (local to btnLogin_Click): stores password entered before parameterized DB check
+- currentUserId As Integer (Public in SessionModule): stores authenticated user ID
+- currentUserName As String (Public in SessionModule): stores display name shown on frmMain StatusStrip
+- currentUserRole As String (Public in SessionModule): stores user role ("Admin" or "Trainer")
+
+2. Cohort & Capacity Management (frmCohortAssignment / frmCohorts)
+- cohortId As Integer (local / form-level): selected cohort primary key
+- cohortName As String (local): cohort title
+- maxCohortCapacity As Integer (local): parsed via Integer.TryParse from txtMaxCapacity.Text
+- currentCohortCount As Integer (local): active student count compared against maxCohortCapacity
+
+3. Student & Attendance Tracking (frmStudents / frmAttendance)
+- studentId As Integer (local / form-level): selected student ID from DataGridView CellClick
+- studentFullName As String (local): student full name
+- sessionId As Integer (local): selected training session ID
+- attendanceDate As Date (local): date of training session
+- attendanceStatus As String (local): "Present", "Absent", or "Late"
+
+4. Database Connection & Validation Flags (frmSplash / DbHelper)
+- isDbConnected As Boolean (Public / local to frmSplash): tracks whether MySQL connection test succeeded
+- rowsAffected As Integer (local): return count from ExecuteNonQuery on INSERT/UPDATE/DELETE
